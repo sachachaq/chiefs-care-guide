@@ -1,0 +1,12 @@
+Put your images in this folder, then refresh the page.
+
+Expected filenames (already referenced by index.html):
+- photo1.jpg
+- photo2.jpg
+- photo3.jpg
+- photo4.jpg
+- photo5.jpg
+
+Tips:
+- JPG or PNG both work (if you use PNG, update the extension in index.html)
+- Keep files reasonably sized (e.g. under ~3–5 MB each) for fast loading

@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chief's Care Guide 🐾</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --mint: #7ECEC0;
+      --mint-light: #C0EBE4;
+      --mint-pale: #EBF8F5;
+      --coral: #FF7063;
+      --coral-light: #FFB3AC;
+      --coral-pale: #FFF0EE;
+      --cream: #FFF8F4;
+      --warm-white: #FFFCF8;
+      --dark: #242424;
+      --mid: #6B6B6B;
+      --light-border: rgba(0,0,0,0.07);
+      --shadow-sm: 0 2px 10px rgba(0,0,0,0.07);
+      --shadow-md: 0 8px 28px rgba(0,0,0,0.11);
+      --shadow-lg: 0 18px 52px rgba(0,0,0,0.14);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --radius-pill: 999px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--dark); overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'Fraunces', serif; }
+    img { max-width: 100%; display: block; border-radius: var(--radius); object-fit: cover; }
+    section { padding: 90px 20px; }
+    .container { max-width: 1080px; margin: 0 auto; }
+
+    /* ===== FADE-IN ===== */
+    .fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fd1 { transition-delay: 0.1s; }
+    .fd2 { transition-delay: 0.2s; }
+    .fd3 { transition-delay: 0.3s; }
+    .fd4 { transition-delay: 0.4s; }
+
+    /* ===== STICKY NAV ===== */
+    nav {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(255, 248, 244, 0.82);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(126, 206, 192, 0.25);
+      padding: 0 24px;
+    }
+    .nav-inner {
+      max-width: 1080px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; height: 58px;
+    }
+    .nav-brand { font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 700; color: var(--coral); text-decoration: none; }
+    .nav-links { display: flex; gap: 4px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--dark); font-size: 0.82rem; font-weight: 500;
+      padding: 6px 13px; border-radius: var(--radius-pill);
+      transition: background 0.2s, color 0.2s; white-space: nowrap;
+    }
+    .nav-links a:hover { background: var(--mint-light); }
+    .nav-links a.active { background: var(--coral); color: white; }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh; padding: 110px 24px 70px;
+      background: linear-gradient(140deg, var(--mint-pale) 0%, #FFF5F0 55%, var(--coral-pale) 100%);
+      display: flex; align-items: center; position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: ''; position: absolute; top: -120px; right: -80px;
+      width: 480px; height: 480px;
+      background: radial-gradient(circle, rgba(126,206,192,0.25) 0%, transparent 70%);
+      border-radius: 50%; animation: drift 7s ease-in-out infinite;
+    }
+    #hero::after {
+      content: ''; position: absolute; bottom: -100px; left: -60px;
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, rgba(255,112,99,0.18) 0%, transparent 70%);
+      border-radius: 50%; animation: drift 9s ease-in-out infinite reverse;
+    }
+    @keyframes drift { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-22px)} }
+
+    .hero-inner {
+      max-width: 1080px; margin: 0 auto; position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-block; background: var(--mint); color: white;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 6px 16px; border-radius: var(--radius-pill); margin-bottom: 18px;
+    }
+    .hero-title {
+      font-size: clamp(3.2rem, 6.5vw, 5.2rem); line-height: 1.04;
+      font-weight: 900; color: var(--dark); margin-bottom: 22px;
+    }
+    .hero-title em { font-style: normal; color: var(--coral); }
+    .hero-subtitle {
+      font-size: 1.1rem; color: var(--mid); line-height: 1.65;
+      margin-bottom: 38px; max-width: 440px;
+    }
+    .stat-strip { display: flex; gap: 10px; flex-wrap: wrap; }
+    .stat-chip {
+      background: white; border-radius: var(--radius-pill);
+      padding: 10px 18px; box-shadow: var(--shadow-sm);
+      font-size: 0.88rem; font-weight: 600; color: var(--dark);
+      display: flex; align-items: center; gap: 7px;
+    }
+    .stat-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); flex-shrink: 0; }
+
+    /* Blob image */
+    .hero-img-wrap { position: relative; display: flex; justify-content: center; }
+    .blob-wrap { position: relative; width: 420px; max-width: 100%; }
+    .blob-bg {
+      position: absolute; inset: -12px;
+      background: linear-gradient(135deg, var(--mint), var(--coral-light));
+      border-radius: 62% 38% 66% 34% / 48% 58% 42% 52%;
+      animation: blobmorph 9s ease-in-out infinite; z-index: 0;
+    }
+    @keyframes blobmorph {
+      0%,100%{border-radius:62% 38% 66% 34%/48% 58% 42% 52%}
+      25%{border-radius:52% 48% 38% 62%/60% 38% 62% 40%}
+      50%{border-radius:38% 62% 58% 42%/42% 52% 48% 58%}
+      75%{border-radius:68% 32% 52% 48%/52% 66% 34% 48%}
+    }
+    .blob-wrap img {
+      position: relative; z-index: 1; width: 100%; height: 430px;
+      border-radius: 62% 38% 66% 34% / 48% 58% 42% 52%;
+      animation: blobmorph 9s ease-in-out infinite;
+    }
+
+    /* Floating badges */
+    .badge {
+      position: absolute; background: white; border-radius: var(--radius-pill);
+      padding: 9px 17px; font-size: 0.78rem; font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 3;
+      max-width: 240px;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.25;
+      text-align: center;
+    }
+    .badge-1 { top: 4%; right: -12%; animation: badgedrift 4s ease-in-out infinite; }
+    .badge-2 { bottom: 14%; left: -16%; animation: badgedrift 5s ease-in-out infinite 1.3s; }
+    .badge-3 { top: 44%; right: -20%; animation: badgedrift 4.5s ease-in-out infinite 0.7s; }
+    .badge-4 { top: 16%; left: -18%; animation: badgedrift 4.2s ease-in-out infinite 0.4s; }
+    .badge-5 { bottom: 6%; right: -14%; animation: badgedrift 5.3s ease-in-out infinite 1.1s; max-width: 190px; font-size: 0.72rem; }
+    .badge-6 { top: 62%; left: -12%; animation: badgedrift 4.7s ease-in-out infinite 0.9s; }
+    .badge-7 { top: 30%; right: -10%; animation: badgedrift 5.1s ease-in-out infinite 1.6s; }
+    @keyframes badgedrift { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+
+    /* ===== SECTION HEADERS ===== */
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-tag {
+      display: inline-block; background: var(--mint-light); color: var(--mint);
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 5px 14px; border-radius: var(--radius-pill); margin-bottom: 14px;
+    }
+    .section-tag.coral { background: var(--coral-pale); color: var(--coral); }
+    .section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.2; color: var(--dark); margin-bottom: 14px; }
+    .section-sub { font-size: 1.02rem; color: var(--mid); max-width: 520px; margin: 0 auto; line-height: 1.65; }
+
+    /* ===== FEEDING ===== */
+    #feeding { background: var(--warm-white); }
+    .meal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 32px; }
+    .meal-card {
+      background: white; border-radius: var(--radius); padding: 34px;
+      box-shadow: var(--shadow-sm); border: 1px solid var(--light-border);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .meal-card:hover { transform: translateY(-7px); box-shadow: var(--shadow-lg); }
+    .meal-card-header { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+    .meal-icon { width: 54px; height: 54px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 1.7rem; }
+    .meal-icon.morning { background: #FFF3CD; }
+    .meal-icon.evening { background: #EAE8FF; }
+    .meal-card-header h3 { font-size: 1.45rem; font-weight: 700; }
+    .meal-card-header p { font-size: 0.83rem; color: var(--mid); margin-top: 3px; }
+    .ingredient-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .ingredient-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 14px 16px; background: var(--mint-pale); border-radius: var(--radius-sm);
+    }
+    .ingredient-emoji { font-size: 1.55rem; flex-shrink: 0; margin-top: 1px; }
+    .ingredient-info h4 { font-family: 'DM Sans', sans-serif; font-size: 0.93rem; font-weight: 600; }
+    .ingredient-info p { font-size: 0.81rem; color: var(--mid); margin-top: 3px; line-height: 1.45; }
+    .warning-card {
+      background: var(--coral); color: white; border-radius: var(--radius);
+      padding: 30px 38px; display: flex; align-items: center; gap: 22px;
+      box-shadow: 0 10px 36px rgba(255,112,99,0.38);
+    }
+    .warning-icon { font-size: 2.6rem; flex-shrink: 0; }
+    .warning-card h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: 6px; }
+    .warning-card p { font-size: 0.9rem; opacity: 0.9; line-height: 1.55; }
+
+    /* ===== WALKIES ===== */
+    #walkies { background: var(--mint-pale); }
+    .split-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .split-img { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-md); }
+    .split-img img { width: 100%; height: 420px; object-fit: cover; }
+    .walkies-content h2 { font-size: 2.1rem; margin-bottom: 10px; }
+    .walkies-intro { font-size: 1rem; color: var(--mid); margin-bottom: 28px; line-height: 1.65; }
+    .route-cards { display: flex; flex-direction: column; gap: 13px; margin-bottom: 28px; }
+    .route-card {
+      background: white; border-radius: var(--radius-sm); padding: 18px 22px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: var(--shadow-sm); transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .route-card:hover { transform: translateX(6px); box-shadow: var(--shadow-md); }
+    .route-info { display: flex; align-items: center; gap: 14px; }
+    .route-info .emoji { font-size: 1.4rem; }
+    .route-info h4 { font-family: 'DM Sans', sans-serif; font-size: 0.94rem; font-weight: 600; }
+    .route-info p { font-size: 0.8rem; color: var(--mid); margin-top: 2px; }
+    .time-chip { background: var(--mint-light); color: var(--dark); font-size: 0.8rem; font-weight: 600; padding: 6px 14px; border-radius: var(--radius-pill); white-space: nowrap; }
+    .paw-reminder {
+      background: white; border-left: 4px solid var(--coral);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 16px 20px; font-size: 0.9rem; line-height: 1.55;
+    }
+    .paw-reminder strong { color: var(--coral); }
+
+    /* ===== PLAYTIME ===== */
+    #playtime { background: var(--warm-white); }
+    .play-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 40px; }
+    .play-card {
+      background: white; border-radius: var(--radius); padding: 44px 34px;
+      text-align: center; box-shadow: var(--shadow-sm); border: 1px solid var(--light-border);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .play-card:hover { transform: translateY(-9px); box-shadow: var(--shadow-lg); }
+    .play-thumb {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+    }
+    .play-card h3 { font-size: 1.65rem; margin-bottom: 12px; }
+    .play-card p { color: var(--mid); font-size: 0.95rem; line-height: 1.65; }
+    .play-badge {
+      display: inline-block; margin-top: 18px; background: var(--coral-pale);
+      color: var(--coral); font-size: 0.8rem; font-weight: 600;
+      padding: 6px 15px; border-radius: var(--radius-pill);
+    }
+    /* ===== QUIRKS ===== */
+    #quirks { background: var(--coral-pale); }
+    .quirks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .quirk-card {
+      background: white; border-radius: var(--radius); padding: 38px 28px;
+      text-align: center; box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .quirk-card:hover { transform: translateY(-9px); box-shadow: var(--shadow-lg); }
+    .quirk-emoji { font-size: 3.2rem; margin-bottom: 18px; display: block; }
+    .quirk-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+    .quirk-card p { font-size: 0.9rem; color: var(--mid); line-height: 1.65; }
+
+    /* ===== BEDTIME ===== */
+    #bedtime { background: #1C1C2A; color: white; }
+    #bedtime .section-title { color: white; }
+    #bedtime .section-sub { color: rgba(255,255,255,0.55); }
+    .bedtime-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .bedtime-img img { width: 100%; height: 440px; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+    .sleep-options { display: flex; flex-direction: column; gap: 16px; }
+    .sleep-option {
+      display: flex; align-items: flex-start; gap: 18px;
+      background: rgba(255,255,255,0.06); border-radius: var(--radius-sm);
+      padding: 22px 24px; border: 1px solid rgba(255,255,255,0.09);
+      transition: background 0.2s ease;
+    }
+    .sleep-option:hover { background: rgba(255,255,255,0.11); }
+    .sleep-option.preferred { background: rgba(126,206,192,0.14); border-color: rgba(126,206,192,0.5); }
+    .sleep-option-icon { font-size: 1.9rem; flex-shrink: 0; }
+    .sleep-option-text h4 { font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600; color: white; margin-bottom: 5px; }
+    .sleep-option-text p { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.55; }
+    .sleep-option.preferred .sleep-option-text h4 { color: var(--mint); }
+    .preferred-tag {
+      display: inline-block; background: var(--mint); color: #1C1C2A;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: var(--radius-pill); margin-left: 9px; vertical-align: middle;
+    }
+    .sweet-note {
+      margin-top: 30px; text-align: center; font-size: 1.05rem;
+      color: rgba(255,255,255,0.65); font-style: italic; font-family: 'Fraunces', serif; line-height: 1.7;
+    }
+
+    /* ===== FOOTER ===== */
+    footer { background: #111119; color: rgba(255,255,255,0.6); text-align: center; padding: 52px 20px; }
+    .footer-logo { font-family: 'Fraunces', serif; font-size: 1.7rem; color: white; margin-bottom: 12px; }
+    .footer-logo em { font-style: normal; color: var(--coral); }
+    footer p { font-size: 0.9rem; line-height: 1.85; }
+    .heart { color: var(--coral); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 800px) {
+      section { padding: 64px 18px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 44px; text-align: center; }
+      .hero-img-wrap { order: -1; }
+      .blob-wrap { width: 300px; }
+      .blob-wrap img { height: 300px; }
+      .stat-strip { justify-content: center; }
+      .badge-1 { top: -10px; right: 0; }
+      .badge-2 { bottom: -10px; left: 0; }
+      .badge-3 { display: none; }
+      .badge-4, .badge-5, .badge-6, .badge-7 { display: none; }
+      .meal-grid,
+      .play-grid,
+      .split-layout,
+      .bedtime-grid,
+      .bedtime-grid { grid-template-columns: 1fr; gap: 28px; }
+      .split-layout .split-img,
+      .bedtime-img { order: -1; }
+      .quirks-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .warning-card { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .hero-title { font-size: 2.8rem; }
+      .stat-chip { font-size: 0.84rem; padding: 9px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== STICKY NAV ===== -->
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-brand">Chief 🐾</a>
+    <ul class="nav-links">
+      <li><a href="#feeding">🍽️ Feeding</a></li>
+      <li><a href="#walkies">🦮 Walkies</a></li>
+      <li><a href="#playtime">🎾 Playtime</a></li>
+      <li><a href="#quirks">✨ My Quirks</a></li>
+      <li><a href="#bedtime">🌙 Bedtime</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="hero-eyebrow fade-in">Welcome to my world 🐾</span>
+      <h1 class="hero-title fade-in fd1">Hi, I'm <em>Chief</em> 🐾</h1>
+      <p class="hero-subtitle fade-in fd2">
+        I'm a 10-year-old Pomchi and this is my official care guide.
+        Everything you need to keep me happy, healthy, and absolutely thriving.
+        Please read carefully — I have <em>standards</em>.
+      </p>
+      <div class="stat-strip fade-in fd3">
+        <div class="stat-chip"><span class="dot"></span>Walk me every 4–6 hours please</div>
+        <div class="stat-chip"><span class="dot"></span>2× Meals/Day</div>
+        <div class="stat-chip"><span class="dot"></span>100% Scrumptious</div>
+        <div class="stat-chip"><span class="dot"></span>I love belly scratchies</div>
+      </div>
+    </div>
+    <div class="hero-img-wrap fade-in fd2">
+      <div class="blob-wrap">
+        <div class="blob-bg"></div>
+        <!-- PHOTO 1: Main hero portrait of Chief -->
+        <img src="photos/photo1.png" alt="Chief, the world's most perfect Pomchi" loading="eager" />
+        <div class="badge badge-1">Most perfect dog 😍</div>
+        <div class="badge badge-2">10/10 Good Boy ⭐</div>
+        <div class="badge badge-3">Pomchi King 👑</div>
+        <div class="badge badge-4">muffin man</div>
+        <div class="badge badge-5">the yummiest strudel mcnoodle poodle pie</div>
+        <div class="badge badge-6">monster man</div>
+        <div class="badge badge-7">princess twinkles toes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEEDING ===== -->
+<section id="feeding">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">🍽️ Nutrition</span>
+      <h2 class="section-title">My Gourmet Meals</h2>
+      <p class="section-sub">Dear Chef, I've perfected my diet and I expect perfection in return.</p>
+    </div>
+    <div class="meal-grid">
+
+      <!-- Morning Meal -->
+      <div class="meal-card fade-in">
+        <div class="meal-card-header">
+          <div class="meal-icon morning">🌅</div>
+          <div>
+            <h3>Morning Meal</h3>
+            <p>Served with love, first thing</p>
+          </div>
+        </div>
+        <ul class="ingredient-list">
+          <li class="ingredient-item">
+            <span class="ingredient-emoji">🥩</span>
+            <div class="ingredient-info">
+              <h4>96% Lean Ground Beef — 4 tbsp</h4>
+              <p>Microwave for 10-15 seconds. Any more can burn his tongue!</p>
+            </div>
+          </li>
+          <li class="ingredient-item">
+            <span class="ingredient-emoji">🥕</span>
+            <div class="ingredient-info">
+              <h4>Baby Carrots — 2–3 pieces, chopped</h4>
+              <p>Chop them up, then mix with the beef and microwave for 10-15 seconds.</p>
+            </div>
+          </li>
+          <li class="ingredient-item">
+            <span class="ingredient-emoji">🎃</span>
+            <div class="ingredient-info">
+              <h4>Pumpkin Purée — ½ tbsp</h4>
+              <p>Add after microwaving — you can mix it with everything else or place it as a dollop on the side.</p>
+            </div>
+          </li>
+          <li class="ingredient-item">
+            <span class="ingredient-emoji">🫙</span>
+            <div class="ingredient-info">
+              <h4>Kibble — 1–2 tbsp</h4>
+              <p>Mix me in. I love a little munch crunch</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Evening Meal -->
+      <div class="meal-card fade-in fd1">
+        <div class="meal-card-header">
+          <div class="meal-icon evening">🌙</div>
+          <div>
+            <h3>Evening Meal</h3>
+            <p>Same recipe — I know what I like</p>
+          </div>
+        </div>
+        <ul class="ingredient-list">
+          <li class="ingredient-item">
+            <span class="ingredient-emoji">🥩</span>
+            <div class="ingredient-info">
+              <h4>96% Lean Ground Beef — 4 tbsp</h4>
+              <p>Microwave for 10-15 seconds. Any more can burn his tongue!</p>
+            </div>
+          </li>
+          <li class="ingredient-item">
+            <span class="ingredient-emoji">🥕</span>
+            <div class="ingredient-info">
+              <h4>Baby Carrots — 2–3 pieces, chopped</h4>
+              <p>Chop them up, then mix with the beef and microwave for 10-15 seconds.</p>
+            </div>
+          </li>
+          <li class="ingredient-item">
+            <span class="ingredient-emoji">🎃</span>
+            <div class="ingredient-info">
+              <h4>Pumpkin Purée — ½ tbsp</h4>
+              <p>Add after microwaving — you can mix it with everything else or place it as a dollop on the side.</p>
+            </div>
+          </li>
+          <li class="ingredient-item">
+            <span class="ingredient-emoji">🫙</span>
+            <div class="ingredient-info">
+              <h4>Kibble — 1–2 tbsp</h4>
+              <p>Mix me in. I love a little munch crunch</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Warning Card -->
+    <div class="warning-card fade-in">
+      <div class="warning-icon">🚫</div>
+      <div>
+        <h3>NO Unapproved Treats</h3>
+        <p>My stomach is very delicate and I have a carefully curated diet. No improvising, no "just this once," no exceptions. If it's not on my list, it doesn't go in my mouth. Thank you for understanding. 🐾</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WALKIES ===== -->
+<section id="walkies">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag coral">🦮 Walkies</span>
+      <h2 class="section-title">My Daily Adventures</h2>
+      <p class="section-sub">I love my walks, fresh air, soaking in the sights and sounds around us, quality time together. Let's stop to smell the flowers... no but srsly can we walk at a glacial pace pls bc smelling smells is my favorite thing to do.</p>
+    </div>
+    <div class="split-layout">
+      <div class="split-img fade-in">
+        <!-- PHOTO 2: Chief on a walk outside -->
+        <img src="photos/photo2.png" alt="Chief on his daily adventure" loading="lazy" />
+      </div>
+      <div class="fade-in fd1">
+        <h2>Our Routes 🗺️</h2>
+        <p class="walkies-intro">I love exploring my neighborhood. Fill in our favorite routes below — and let me sniff around! Sniffing is mentally stimulating and I absolutely deserve it.</p>
+        <div class="route-cards">
+          <div class="route-card">
+            <div class="route-info">
+              <span class="emoji">🌳</span>
+              <div>
+                <h4>The Neighborhood Loop</h4>
+                <p>Fill in route details here</p>
+              </div>
+            </div>
+            <span class="time-chip">~20 min</span>
+          </div>
+          <div class="route-card">
+            <div class="route-info">
+              <span class="emoji">🌿</span>
+              <div>
+                <h4>The Park Trail</h4>
+                <p>Fill in route details here</p>
+              </div>
+            </div>
+            <span class="time-chip">~30 min</span>
+          </div>
+          <div class="route-card">
+            <div class="route-info">
+              <span class="emoji">🏘️</span>
+              <div>
+                <h4>The Quick Stretch</h4>
+                <p>Fill in route details here</p>
+              </div>
+            </div>
+            <span class="time-chip">~10 min</span>
+          </div>
+        </div>
+        <div class="paw-reminder">
+          <strong>🐾 Important Paw Protocol!</strong><br/>
+          When I come back from all the adventures outside, please wipe my paws before you take off my harness and relase me back to our humble abode. I can feel the yuck on my paws and it gives me the heebie jeebies.
+          <p style="margin-top:10px;">i have a small black towel that is just for me. after wiping my paws i expect a little teeny tiny treat</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PLAYTIME ===== -->
+<section id="playtime">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">🎾 Playtime</span>
+      <h2 class="section-title">Let's Play!</h2>
+      <p class="section-sub">I love to play! please play with me at least once a day</p>
+    </div>
+    <div class="play-grid">
+      <div class="play-card fade-in">
+        <img class="play-thumb" src="photos/photo4-v2.jpg" alt="Chief ready to play fetch" loading="lazy" />
+        <h3>Fetch</h3>
+        <p>Classic for a reason. Throw it, I'll bring it back — usually. Sometimes I'll just look at it and look back at you. That's part of the game now.</p>
+        <span class="play-badge">My all-time fave</span>
+      </div>
+      <div class="play-card fade-in fd1">
+        <img class="play-thumb" src="photos/photo3.png" alt="Chief and his favorite toy" loading="lazy" />
+        <h3>Tug of War</h3>
+        <p>I have a pink rope toy and I am absolutely UNDEFEATED. Don't let me win too easily though — I like a challenge. Make me work for it. 😤</p>
+        <span class="play-badge">Champion status 🏆</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUIRKS ===== -->
+<section id="quirks">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag coral">✨ My Personality</span>
+      <h2 class="section-title">My Little Quirks</h2>
+      <p class="section-sub">I'm not high-maintenance. I just have very specific preferences. There's a difference. Please respect it.</p>
+    </div>
+    <div class="quirks-grid">
+      <div class="quirk-card fade-in">
+        <span class="quirk-emoji">🐾</span>
+        <h3>Paw Cleaning Advocate</h3>
+        <p>Always wipe my paws after walkies! Every walk, every time. This is not a request — it is a lifestyle commitment I expect from my caretakers.</p>
+      </div>
+      <div class="quirk-card fade-in fd1">
+        <span class="quirk-emoji">😤</span>
+        <h3>Tug of War Champion</h3>
+        <p>Don't let me win too easily. I know when you're going easy on me and I don't respect it. Give me your honest effort — I can handle it.</p>
+      </div>
+      <div class="quirk-card fade-in fd2">
+        <span class="quirk-emoji">🌿</span>
+        <h3>Selective Snacker</h3>
+        <p>My stomach is a precious ecosystem — no improvising! The menu is set, the ingredients are approved. Any deviation will not be tolerated (or digested well).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BEDTIME ===== -->
+<section id="bedtime">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag" style="background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.75);">🌙 Sleep</span>
+      <h2 class="section-title">Bedtime</h2>
+      <p class="section-sub">Rest is important for a distinguished gentleman of my age. Here are my sleeping arrangements — in order of preference.</p>
+    </div>
+    <div class="bedtime-grid">
+      <div class="bedtime-img fade-in">
+        <!-- PHOTO 5: Chief sleeping or relaxing -->
+        <img src="photos/photo5.jpg" alt="Chief in his perfect sleeping spot" loading="lazy" />
+      </div>
+      <div class="fade-in fd1">
+        <div class="sleep-options">
+          <div class="sleep-option preferred">
+            <span class="sleep-option-icon">⭐</span>
+            <div class="sleep-option-text">
+              <h4>Foot of the Bed <span class="preferred-tag">Preferred</span></h4>
+              <p>This is ideal. Make a croissant shape with a throw blanket for me — I will curl up perfectly inside it and sleep like royalty. This is the gold standard.</p>
+            </div>
+          </div>
+          <div class="sleep-option">
+            <span class="sleep-option-icon">🏠</span>
+            <div class="sleep-option-text">
+              <h4>Corner of the Room</h4>
+              <p>Works, but I really prefer being in the same room as you. It's not just about comfort — it's about connection. Don't leave me alone in a different room if you can help it.</p>
+            </div>
+          </div>
+        </div>
+        <p class="sweet-note">"I just want to be near you 🥺<br/>Wherever you are, that's where I want to be."</p>
+      </div>
+    </div>
+    <!-- PHOTO 6: Chief being adorable / cozy -->
+    <!-- <img src="photo6.jpg" alt="Chief being his adorable self" style="display:none"> -->
+    <!-- photo6 is available — place it anywhere you like! -->
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo">Chief's <em>Care Guide</em></div>
+  <p>Made with <span class="heart">🐾</span> love for the world's most perfect Pomchi</p>
+  <p style="margin-top:8px;font-size:0.8rem;opacity:0.4;">Chief · 10 Years Young · Still the Best Dog in the World</p>
+</footer>
+
+<!-- ===== JS ===== -->
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => {
+          l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id);
+        });
+      }
+    });
+  }, { threshold: 0.45 });
+  sections.forEach(s => navObserver.observe(s));
+</script>
+
+</body>
+</html>
